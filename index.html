@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0720">
+<title>RAM – DSS International School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+:root{--bg1:#0b0720;--bg2:#1c1157;--c1:#6c8cff;--c2:#b36cff;--c3:#38e8ff;--txt:#f3f4ff;--mut:#a9aedb;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Fredoka","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--txt);background:radial-gradient(900px 600px at 15% -10%,#4a2bb866,transparent),radial-gradient(700px 500px at 100% 100%,#0aa7c955,transparent),linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;bottom:-40px;opacity:.3;animation:drift linear infinite}
+@keyframes drift{to{transform:translateY(-115vh) rotate(40deg)}}
+.app{position:relative;z-index:1;height:100vh;height:100dvh;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;line-height:1.1;background:linear-gradient(90deg,var(--c3),#ff8bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-weight:500;font-size:12px;-webkit-text-fill-color:var(--mut)}
+.tools{display:flex;gap:6px;align-items:center}
+.stars,.pill{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px}
+.pill{cursor:pointer}
+.stars{color:#ffe27a;font-weight:600}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 13px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.stage{--bh:clamp(130px,25dvh,270px);flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
+.glow{position:absolute;width:calc(var(--bh)*1.05);height:calc(var(--bh)*1.05);border-radius:50%;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),#ff8bd0,var(--c1));filter:blur(46px);opacity:.42;animation:spin 9s linear infinite}
+.ring{position:absolute;width:calc(var(--bh)*1);height:calc(var(--bh)*1);border-radius:50%;border:3px solid var(--c3);opacity:0}
+body.speaking .ring,body.listening .ring{animation:pulse 1.4s ease-out infinite}
+body.speaking .ring.r2,body.listening .ring.r2{animation-delay:.7s}
+body.listening .ring{border-color:#ff6c9d}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+#botwrap{position:relative;cursor:pointer;line-height:0}
+#bot{height:var(--bh);width:auto;animation:float 3.6s ease-in-out infinite;filter:drop-shadow(0 12px 22px #0008)}
+@keyframes float{50%{transform:translateY(-9px) rotate(-1.2deg)}}
+body.spin #botwrap{animation:rot .9s ease}
+@keyframes rot{to{transform:rotate(360deg) scale(1.1)}}
+body.giggle #botwrap{animation:shake .7s ease}
+@keyframes shake{20%,60%{transform:translateX(-8px) rotate(-5deg)}40%,80%{transform:translateX(8px) rotate(5deg)}}
+.lid{transform-origin:center;transform-box:fill-box;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#mouth{transform-origin:center;transform-box:fill-box}
+body.speaking #mouth{animation:talk .22s ease-in-out infinite alternate}
+body.giggle #mouth{transform:scaleY(1.8)}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.7)}}
+#ant{transform-origin:center;transform-box:fill-box}
+body.thinking #ant{animation:ant .6s ease-in-out infinite alternate}
+@keyframes ant{to{fill:#ff6c9d;transform:scale(1.35)}}
+#arm{transform-origin:150px 150px}
+body.wave #arm{animation:wave .5s ease-in-out 4}
+@keyframes wave{50%{transform:rotate(-35deg)}}
+.name{margin-top:2px;font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#43f0a0;box-shadow:0 0 8px #43f0a0}
+body.thinking .dot{background:#ffd34d;box-shadow:0 0 8px #ffd34d}
+body.speaking .dot{background:var(--c3);box-shadow:0 0 8px var(--c3)}
+body.listening .dot{background:#ff6c9d;box-shadow:0 0 8px #ff6c9d}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column}
+#log{flex:1;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:6px 2px;scroll-behavior:smooth}
+.msg{max-width:90%;padding:10px 15px;border-radius:20px;line-height:1.55;font-size:17px;white-space:pre-wrap;word-wrap:break-word;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--c1),var(--c2));border-bottom-right-radius:6px}
+.ram{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.note{align-self:center;max-width:95%;font-size:14px;color:#ffd9a0;background:#ffb34d1c;border:1px solid #ffb34d55;border-radius:14px;padding:8px 14px;text-align:center}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.tile{flex:none;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:600;font-size:15px;padding:8px 15px;border-radius:16px;background:linear-gradient(135deg,hsl(var(--h) 85% 60%),hsl(calc(var(--h) + 35) 85% 52%));box-shadow:0 4px 0 hsl(var(--h) 60% 35%);transition:transform .1s}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 hsl(var(--h) 60% 35%)}
+.tile i{font-style:normal;font-size:21px}
+.bar{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px}
+.bar input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:17px}
+.bar input::placeholder{color:var(--mut)}
+.btn{border:0;border-radius:50%;cursor:pointer;color:#fff;display:grid;place-items:center;flex:none;width:46px;height:46px;font-size:19px}
+#mic{width:56px;height:56px;font-size:24px;background:linear-gradient(135deg,#ff6c9d,#ff3d7f)}
+body.live #mic{box-shadow:0 0 0 4px #ff3d7f55}
+body.listening #mic{animation:pulse2 1s infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 12px #ff3d7f33}}
+#go{background:linear-gradient(135deg,var(--c3),var(--c2))}
+.hint{text-align:center;font-size:13px;color:var(--mut);padding-top:6px}
+.pf{position:fixed;font-size:24px;pointer-events:none;z-index:60;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(160deg);opacity:0}}
+@media(min-width:860px){
+  .main{flex-direction:row;gap:22px}
+  .stage{--bh:clamp(220px,50dvh,420px);flex:0 0 40%}
+  .chat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:26px;padding:14px}
+  .tiles{flex-wrap:wrap;overflow:visible}
+  .msg{font-size:19px}
+}
+@media(max-height:560px) and (max-width:859px){.stage{--bh:100px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="app">
+  <header class="top">
+    <div class="logo">✦ RAM<small>DSS International School</small></div>
+    <div class="tools">
+      <span class="stars" id="stars">⭐ 0</span>
+      <div class="seg"><button data-l="ur">اردو</button><button data-l="en" class="on">English</button></div>
+      <button class="pill" id="snd" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="stage">
+      <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
+      <div id="botwrap">
+        <svg id="bot" viewBox="0 0 200 250" aria-label="RAM robot">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa8ff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14123a"/><stop offset="1" stop-color="#0a0820"/></linearGradient>
+            <radialGradient id="g3"><stop offset="0" stop-color="#bff6ff"/><stop offset="1" stop-color="#38e8ff"/></radialGradient>
+          </defs>
+          <line x1="100" y1="20" x2="100" y2="42" stroke="#9aa8ff" stroke-width="4"/>
+          <circle id="ant" cx="100" cy="16" r="9" fill="#38e8ff"/>
+          <rect x="20" y="82" width="14" height="44" rx="7" fill="#5b6fe0"/><rect x="166" y="82" width="14" height="44" rx="7" fill="#5b6fe0"/>
+          <rect x="30" y="40" width="140" height="112" rx="42" fill="url(#g1)"/>
+          <rect x="42" y="56" width="116" height="80" rx="32" fill="url(#g2)"/>
+          <g class="lid"><ellipse cx="76" cy="90" rx="15" ry="17" fill="url(#g3)"/><circle id="pl" cx="76" cy="90" r="7" fill="#06103a"/><circle cx="72" cy="85" r="3" fill="#fff"/></g>
+          <g class="lid"><ellipse cx="124" cy="90" rx="15" ry="17" fill="url(#g3)"/><circle id="pr" cx="124" cy="90" r="7" fill="#06103a"/><circle cx="120" cy="85" r="3" fill="#fff"/></g>
+          <ellipse cx="55" cy="114" rx="7" ry="4" fill="#ff6c9d" opacity=".55"/><ellipse cx="145" cy="114" rx="7" ry="4" fill="#ff6c9d" opacity=".55"/>
+          <ellipse id="mouth" cx="100" cy="118" rx="14" ry="5" fill="#38e8ff"/>
+          <rect x="62" y="158" width="76" height="62" rx="24" fill="url(#g1)"/>
+          <circle cx="100" cy="190" r="15" fill="url(#g3)"/><text x="100" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#06103a" font-family="Fredoka,sans-serif">DSS</text>
+          <rect x="40" y="166" width="22" height="46" rx="11" fill="#5b6fe0"/>
+          <g id="arm"><rect x="138" y="166" width="22" height="46" rx="11" fill="#5b6fe0"/></g>
+        </svg>
+      </div>
+      <div class="name"><span class="dot"></span><span id="status">RAM</span></div>
+    </section>
+
+    <section class="chat">
+      <div id="log" aria-live="polite"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="bar">
+        <input id="inp" autocomplete="off" enterkeyhint="send">
+        <button class="btn" id="mic" title="Talk">🎤</button>
+        <button class="btn" id="go" title="Send">➤</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ============================================================
+     STEP 1: PASTE YOUR GOOGLE GEMINI API KEY BELOW
+     (get a free key at https://aistudio.google.com/app/apikey)
+     ============================================================ */
+  var CONFIG={geminiKey:'PASTE_YOUR_API_KEY_HERE',model:'gemini-2.5-flash'};
+
+  var S={
+   en:{ph:'Ask RAM anything…',hint:'Tap the mic once and just talk. RAM listens again after every answer.',online:'RAM · online',think:'RAM · thinking…',speak:'RAM · talking…',listen:'RAM · listening…',
+     hi:'Hello friends! I am RAM, the robot friend of DSS International School 🤖✨ Tap the mic 🎤, pick a topic, or tap me to play!',
+     nokey:'Teacher note: please paste the Gemini API key in the CONFIG section at the top of the code.',badkey:'The API key is not working. Teacher note: please check the key in the code.',rate:'I am a little busy. Please ask again in a few seconds.',none:'Sorry, I cannot connect right now. Please check the internet.',retry:'Hmm, I did not understand. Can you ask again?',
+     nomic:'This browser cannot hear me. Please open the website in Google Chrome or Microsoft Edge, or type your question.',
+     micdeny:'The microphone is blocked. Click the 🔒 icon next to the web address, set Microphone to Allow, then reload the page and tap the mic again. (Open the website from its https link, not from a saved file.)',
+     micnet:'Voice listening needs internet. Please check the connection or type your question.',nosound:'No voice found on this device. Check the volume, or open in Microsoft Edge or Chrome.',star:'🎉 Hooray! You collected 5 more stars!',
+     tiles:[['🦁','Animals','Tell me one fun fact about an animal'],['🚀','Space','Tell me something amazing about space'],['🧮','Maths','Give me one easy maths puzzle'],['😂','Jokes','Tell me a funny joke for kids'],['📖','Story','Tell me a very short story'],['🌍','World','Tell me a fun fact about a country']]},
+   ur:{ph:'رام سے کچھ بھی پوچھیں…',hint:'مائیک ایک بار دبائیں اور بولتے رہیں۔ ہر جواب کے بعد رام دوبارہ سنے گا۔',online:'رام · آن لائن',think:'رام · سوچ رہا ہے…',speak:'رام · بول رہا ہے…',listen:'رام · سن رہا ہے…',
+     hi:'السلام علیکم دوستو! میں رام ہوں، ڈی ایس ایس انٹرنیشنل سکول کا روبوٹ دوست 🤖✨ مائیک 🎤 دبائیں، کوئی موضوع چنیں، یا مجھے چھو کر کھیلیں!',
+     nokey:'ٹیچر نوٹ: براہِ کرم کوڈ کے شروع میں CONFIG میں Gemini API key لگائیں۔',badkey:'API key کام نہیں کر رہی۔ ٹیچر نوٹ: کوڈ میں key چیک کریں۔',rate:'میں تھوڑا مصروف ہوں۔ چند سیکنڈ بعد دوبارہ پوچھیں۔',none:'معذرت، ابھی کنکشن نہیں بن رہا۔ انٹرنیٹ چیک کریں۔',retry:'مجھے سمجھ نہیں آیا۔ دوبارہ پوچھیں گے؟',
+     nomic:'اس براؤزر میں مائیک کام نہیں کرتا۔ ویب سائٹ Chrome یا Edge میں کھولیں، یا لکھ کر پوچھیں۔',
+     micdeny:'مائیک بند ہے۔ ایڈریس بار میں 🔒 کے نشان پر کلک کریں، Microphone کو Allow کریں، صفحہ دوبارہ کھولیں اور مائیک دبائیں۔ (ویب سائٹ https لنک سے کھولیں، محفوظ فائل سے نہیں۔)',
+     micnet:'آواز سننے کے لیے انٹرنیٹ چاہیے۔ کنکشن چیک کریں یا لکھ کر پوچھیں۔',nosound:'اس ڈیوائس پر آواز دستیاب نہیں۔ والیوم چیک کریں، یا Edge میں کھولیں۔',star:'🎉 شاباش! آپ نے مزید 5 ستارے جیت لیے!',
+     tiles:[['🦁','جانور','ایک جانور کے بارے میں مزیدار بات بتاؤ'],['🚀','خلا','خلا کے بارے میں کوئی حیرت انگیز بات بتاؤ'],['🧮','حساب','ایک آسان حساب کی پہیلی دو'],['😂','لطیفہ','بچوں کے لیے ایک مزیدار لطیفہ سناؤ'],['📖','کہانی','ایک بہت چھوٹی کہانی سناؤ'],['🌍','دنیا','کسی ملک کے بارے میں مزیدار بات بتاؤ']]}
+  };
+  var SYS="You are RAM, a cheerful, kind robot friend of the children at DSS International School (ages 5 to 12), shown as a cute robot avatar on a smart board. Answer any question helpfully like Gemini, but explain in very simple, playful words a child can understand, and encourage curiosity. Keep everything safe and age-appropriate; if a question is not suitable for kids, gently say to ask a teacher or parent. Keep it short: 1 to 3 sentences, no markdown, no bullet symbols, at most one emoji. Never read out URLs.";
+
+  var $=function(i){return document.getElementById(i)};
+  var log=$('log'),inp=$('inp'),st=$('status'),body=document.body,bot=$('bot');
+  var lang='en',busy=false,soundOn=true,live=false,listening=false,rec=null,history=[],voices=[],stars=0,tap=0,AC=null;
+  var T=function(){return S[lang]};
+
+  function setState(s,t){body.classList.remove('thinking','speaking','listening');if(s)body.classList.add(s);st.textContent=t||T().online}
+  function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.dir='auto';d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function note(t){var d=document.createElement('div');d.className='note';d.dir='auto';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function anim(c,ms){body.classList.add(c);setTimeout(function(){body.classList.remove(c)},ms)}
+
+  /* ---------- fun: background, sounds, confetti ---------- */
+  for(var i=0;i<14;i++){var s=document.createElement('span');s.textContent=['⭐','✨','🌈','🎈','🚀','🦄','📚','🔬'][i%8];
+    s.style.cssText='left:'+Math.random()*100+'%;font-size:'+(18+Math.random()*18)+'px;animation-duration:'+(14+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';$('bg').appendChild(s)}
+  function beep(a,b,d){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+    o.type='sine';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+d)}catch(e){}}
+  function center(){var r=bot.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/3]}
+  function burst(n,list){var c=center();for(var i=0;i<n;i++){var e=document.createElement('span');e.className='pf';e.textContent=list[i%list.length];
+    var a=Math.random()*6.28,d=60+Math.random()*130;e.style.left=c[0]+'px';e.style.top=c[1]+'px';e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-60)+'px');
+    document.body.appendChild(e);(function(x){setTimeout(function(){x.remove()},1300)})(e)}}
+  function wave(){body.classList.remove('wave');void bot.offsetWidth;body.classList.add('wave');setTimeout(function(){body.classList.remove('wave')},2100)}
+  $('botwrap').onclick=function(){tap++;var m=tap%3;
+    if(m===1){wave();beep(500,900,.15);burst(8,['👋','✨'])}
+    else if(m===2){anim('spin',900);beep(300,800,.3);burst(10,['⭐','🌟'])}
+    else{anim('giggle',700);beep(700,400,.12);setTimeout(function(){beep(800,500,.12)},150);burst(10,['💖','😆'])}};
+  var pl=$('pl'),pr=$('pr');
+  addEventListener('pointermove',function(e){var r=bot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.4;
+    var dx=Math.max(-1,Math.min(1,(e.clientX-cx)/200)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/200));
+    pl.setAttribute('cx',76+dx*6);pl.setAttribute('cy',90+dy*6);pr.setAttribute('cx',124+dx*6);pr.setAttribute('cy',90+dy*6)});
+  function addStar(){stars++;$('stars').textContent='⭐ '+stars;beep(600,1100,.2);burst(6,['⭐','✨']);if(stars%5===0){burst(24,['🎉','⭐','🎈','🌈']);note(T().star)}}
+
+  /* ---------- language ---------- */
+  function renderLang(){
+    document.documentElement.lang=lang;inp.placeholder=T().ph;inp.dir=lang==='ur'?'rtl':'ltr';$('hint').textContent=T().hint;setState('');
+    var tl=$('tiles');tl.innerHTML='';
+    T().tiles.forEach(function(t,i){var b=document.createElement('button');b.className='tile';b.style.setProperty('--h',[10,150,260,45,190,320][i]);
+      b.innerHTML='<i>'+t[0]+'</i><span></span>';b.lastChild.textContent=t[1];b.onclick=function(){beep(500,800,.1);send(t[2])};tl.appendChild(b)});
+    document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang)});
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){
+    if(b.dataset.l===lang)return;lang=b.dataset.l;renderLang();beep(500,800,.1);
+    try{speechSynthesis.cancel()}catch(e){}
+    if(rec){try{rec.abort()}catch(e){}}
+    add('ram',T().hi);
+  }});
+
+  /* ---------- voice out ---------- */
+  function loadV(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
+  try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+  addEventListener('pointerdown',function u(){if(!window.speechSynthesis)return;removeEventListener('pointerdown',u);try{var x=new SpeechSynthesisUtterance(' ');x.volume=0;speechSynthesis.speak(x)}catch(e){}});
+  var ORDER={en:['ana','jenny','aria','samantha','google uk english female','zira','female'],ur:['uzma','female'],hi:['swara','female','google']};
+  function pick(l){loadV();
+    var L=voices.filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(l)===0});
+    for(var i=0;i<ORDER[l].length;i++){var f=L.find(function(v){return v.name.toLowerCase().indexOf(ORDER[l][i])>-1});if(f)return f}
+    return L[0]||null}
+  function fake(text,done){setState('speaking',T().speak);setTimeout(function(){setState('');done&&done()},Math.min(8000,(text||'').length*60+800))}
+  function speak(text,code,voice,done){
+    var clean=(text||'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').trim();
+    if(!soundOn||!window.speechSynthesis||!clean){fake(clean,done);return}
+    var fin=false,started=false,wd,cap;
+    function end(){if(fin)return;fin=true;clearTimeout(wd);clearTimeout(cap);setState('');done&&done()}
+    try{
+      speechSynthesis.cancel();
+      setTimeout(function(){try{speechSynthesis.resume();
+        var u=new SpeechSynthesisUtterance(clean);u.lang=code;if(voice)u.voice=voice;
+        u.pitch=/ana|child|kid/i.test(voice?voice.name:'')?1.1:1.3;u.rate=1;u.volume=1;
+        u.onstart=function(){started=true;setState('speaking',T().speak)};u.onend=end;u.onerror=end;
+        window._ramU=u;speechSynthesis.speak(u)}catch(e){end()}},80);
+      wd=setTimeout(function(){if(!started){note(T().nosound);try{speechSynthesis.cancel()}catch(e){}end()}},5000);
+      cap=setTimeout(end,8000+clean.length*130);
+    }catch(e){fake(clean,done)}
+  }
+  function reply(show,vt,isErr){
+    var done=function(){busy=false;if(live)setTimeout(startRec,500)};
+    if(isErr){done();return}
+    if(lang==='en'){speak(show,'en-US',pick('en'),done);return}
+    var uv=pick('ur');if(uv){speak(show,'ur-PK',uv,done);return}
+    var hv=pick('hi');if(hv&&vt){speak(vt,'hi-IN',hv,done);return}
+    note(T().nosound);fake(show,done);
+  }
+  $('snd').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇';if(!soundOn){try{speechSynthesis.cancel()}catch(e){}setState('')}else beep(500,900,.15)};
+
+  /* ---------- AI (Gemini) ---------- */
+  async function ask(p){
+    var key=CONFIG.geminiKey;if(!key||key==='PASTE_YOUR_API_KEY_HERE')throw{code:'nokey'};
+    var res,ms=[CONFIG.model,'gemini-flash-latest','gemini-2.0-flash'];
+    for(var i=0;i<ms.length;i++){
+      res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+ms[i]+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});
+      if(res.status!==404)break}
+    if(!res.ok)throw{code:res.status===429?'rate_limited':(res.status===400||res.status===403)?'badkey':'net'};
+    var j=await res.json();return(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(function(x){return x.text||''}).join('');
+  }
+  function buildPrompt(){
+    var rule=lang==='ur'?'Reply ONLY in simple Urdu written in Urdu script. Then on a new line write VOICE: followed by the same reply transliterated into Hindi Devanagari script (used only for text-to-speech).':'Reply ONLY in simple, cheerful English.';
+    return SYS+'\n'+rule+'\n\nConversation so far:\n'+history.slice(-10).map(function(h){return h.r+': '+h.t}).join('\n')+'\nRAM:';
+  }
+  var SPLIT=/\n?\s*VOICE:/i;
+  async function send(text){
+    text=(text||'').trim();if(!text||busy)return;
+    busy=true;inp.value='';try{speechSynthesis.cancel()}catch(e){}
+    add('me',text);history.push({r:'Child',t:text});
+    var bub=add('ram','…'),show='',vt='',err=false;setState('thinking',T().think);
+    try{var p=(await ask(buildPrompt())).split(SPLIT);show=(p[0]||'').trim();vt=(p[1]||'').trim()}
+    catch(e){err=true;var c=e&&e.code;show=c==='nokey'?T().nokey:c==='badkey'?T().badkey:c==='rate_limited'?T().rate:T().none}
+    if(!show){show=T().retry;err=true}
+    bub.textContent=show;if(!err){history.push({r:'RAM',t:show});addStar()}
+    log.scrollTop=log.scrollHeight;setState('');reply(show,vt,err);
+  }
+  $('go').onclick=function(){send(inp.value)};
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')send(inp.value)});
+
+  /* ---------- mic (live conversation) ---------- */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  async function micOK(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return true;
+    try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop()});return true}catch(e){return false}
+  }
+  function stopLive(){live=false;body.classList.remove('live')}
+  function startRec(){
+    if(!live||listening||busy)return;
+    try{speechSynthesis.cancel()}catch(e){}
+    listening=true;
+    rec=new SR();rec.lang=lang==='ur'?'ur-PK':'en-US';rec.interimResults=true;rec.continuous=false;
+    var final='';
+    rec.onstart=function(){setState('listening',T().listen)};
+    rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;final=t;inp.value=t};
+    rec.onerror=function(e){
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopLive();note(T().micdeny)}
+      else if(e.error==='network'){stopLive();note(T().micnet)}};
+    rec.onend=function(){listening=false;setState('');if(final)send(final);else if(live)setTimeout(startRec,500)};
+    try{rec.start()}catch(e){listening=false}
+  }
+  $('mic').onclick=async function(){
+    if(!SR){note(T().nomic);return}
+    if(live){stopLive();try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}busy=false;listening=false;setState('');return}
+    if(!(await micOK())){note(T().micdeny);return}
+    beep(600,1000,.15);live=true;body.classList.add('live');startRec();
+  };
+
+  /* ---------- start ---------- */
+  renderLang();add('ram',T().hi);setTimeout(wave,600);
+})();
+</script>
+</body>
+</html>
